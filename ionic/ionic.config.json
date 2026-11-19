@@ -1,7 +1,0 @@
-{
-  "name": "gym-app",
-  "integrations": {
-    "capacitor": {}
-  },
-  "type": "angular"
-}
