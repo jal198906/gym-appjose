@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\prisma",
+    "\\prisma\\migrations",
+    "\\prisma\\seed",
+    "\\src",
+    "\\src\\modules",
+    "\\src\\modules\\exercises",
+    "\\src\\modules\\exercises\\infrastructure"
+  ],
+  "SelectedNode": "\\README.md",
+  "PreviewInSolutionExplorer": false
+}

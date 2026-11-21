@@ -12,10 +12,8 @@
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:generate": "prisma generate",
     "prisma:studio": "prisma studio",
-    "seed": "tsx prisma/seed/seedExercises.ts"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed/seedExercises.ts"
+    "seed": "tsx prisma/seed/seedExercises.ts",
+    "test:endpoints": "tsx scripts/test-endpoints.ts"
   },
   "dependencies": {
     "@bryllim/workout-guide": "^1.0.0",

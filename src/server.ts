@@ -21,7 +21,7 @@ const localIp = getLocalIp();
 
 app.listen(port, host, () => {
   console.log("\n========================================================");
-  console.log(" 🚀 BACKEND GYM APP ACTIVO Y LISTO PARA TU FRONTEND");
+  console.log("           JOSE LARA BACKEND INICIADO                    ");
   console.log("========================================================");
   console.log(` 💻 URL Local (Navegador):         http://localhost:${port}`);
   console.log(` 📱 URL Red Local (Ionic / Móvil):   http://${localIp}:${port}`);
