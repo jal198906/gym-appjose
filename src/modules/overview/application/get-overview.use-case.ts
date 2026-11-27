@@ -74,21 +74,19 @@ export class GetOverviewUseCase {
     let totalDbExercises = 0;
 
     try {
-      // Intentar leer de base de datos si esta conectada
       dbUser = await prisma.user.findFirst();
       totalDbExercises = await prisma.exercise.count();
       if (dbUser || totalDbExercises > 0) {
         origen = "base_de_datos";
       }
     } catch {
-      // Si la base de datos no esta iniciada todavia, usamos los datos completos garantizados
       origen = "datos_optimizados";
     }
 
     return {
       usuario: {
         id: dbUser?.id || "usr_demo_101",
-        nombre: dbUser?.name || "Carlos Méndez",
+        nombre: dbUser?.name || "Carlos Mendez",
         email: dbUser?.email || "carlos.gym@example.com",
         nivel: "Intermedio Avanzado",
         meta: "Ganancia de Masa Muscular y Fuerza",
@@ -146,7 +144,7 @@ export class GetOverviewUseCase {
           },
           {
             id: "ej_04",
-            nombre: "Jalón al Pecho en Polea",
+            nombre: "Jalon al Pecho en Polea",
             nombreEn: "Lat Pulldown",
             series: 3,
             repeticiones: "12",
@@ -169,7 +167,7 @@ export class GetOverviewUseCase {
       historialReciente: [
         {
           id: "sess_01",
-          nombre: "Pierna Completa & Core",
+          nombre: "Pierna Completa y Core",
           fecha: "Ayer",
           duracionMinutos: 55,
           seriesCompletadas: 16,
@@ -177,16 +175,16 @@ export class GetOverviewUseCase {
         },
         {
           id: "sess_02",
-          nombre: "Espalda, Trapecio & Bíceps",
-          fecha: "Hace 3 días",
+          nombre: "Espalda, Trapecio y Biceps",
+          fecha: "Hace 3 dias",
           duracionMinutos: 48,
           seriesCompletadas: 15,
           volumenTotalKg: 3850,
         },
         {
           id: "sess_03",
-          nombre: "Pecho, Hombro & Tríceps",
-          fecha: "Hace 5 días",
+          nombre: "Pecho, Hombro y Triceps",
+          fecha: "Hace 5 dias",
           duracionMinutos: 52,
           seriesCompletadas: 18,
           volumenTotalKg: 4500,
@@ -195,15 +193,15 @@ export class GetOverviewUseCase {
       progresoSemanal: [
         { dia: "Lunes", letra: "L", completado: true, minutos: 50 },
         { dia: "Martes", letra: "M", completado: true, minutos: 55 },
-        { dia: "Miércoles", letra: "X", completado: false, minutos: 0 },
+        { dia: "Miercoles", letra: "X", completado: false, minutos: 0 },
         { dia: "Jueves", letra: "J", completado: true, minutos: 48 },
         { dia: "Viernes", letra: "V", completado: true, minutos: 52 },
-        { dia: "Sábado", letra: "S", completado: false, minutos: 0 },
+        { dia: "Sabado", letra: "S", completado: false, minutos: 0 },
         { dia: "Domingo", letra: "D", completado: false, minutos: 0 },
       ],
       consejosYMotivacion: {
         fraseMotivacional: "La constancia no es no fallar nunca, sino volver a levantarte cada vez que caes.",
-        tipNutricion: "Consumir suficiente agua y al menos 1.8g de proteína por kilo corporal acelerará tu ganancia muscular.",
+        tipNutricion: "Consumir suficiente agua y al menos 1.8g de proteina por kilo corporal acelerara tu ganancia muscular.",
         metaAguaLitros: 3.0,
         vasosConsumidos: 7,
       },

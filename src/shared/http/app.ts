@@ -13,7 +13,19 @@ import { errorMiddleware } from "./errorMiddleware";
 export function createApp(): Express {
   const app = express();
 
-  app.use(cors());
+  app.use(cors({
+    origin: [
+      "http://localhost:4200",
+      "http://localhost:8100",
+      "http://localhost:3000",
+      "http://localhost:8080",
+      "capacitor://localhost",
+      "ionic://localhost",
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+  }));
   app.use(express.json());
   app.use("/static", express.static(path.resolve(process.cwd(), "public")));
 

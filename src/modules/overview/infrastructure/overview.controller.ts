@@ -5,11 +5,18 @@ export class OverviewController {
   constructor(private readonly getOverviewUseCase: GetOverviewUseCase) {}
 
   async getOverview(_req: Request, res: Response): Promise<void> {
-    const data = await this.getOverviewUseCase.execute();
-    res.json({
-      success: true,
-      message: "Resumen general obtenido correctamente",
-      data,
-    });
+    const fullData = await this.getOverviewUseCase.execute();
+
+    // Se omite infoServidor del payload de datos para alinear
+    // exactamente con la interfaz GymOverviewData del frontend.
+    const { infoServidor: _, ...data } = fullData;
+
+    res
+      .setHeader("Content-Type", "application/json; charset=utf-8")
+      .json({
+        success: true,
+        message: "Resumen general obtenido correctamente",
+        data,
+      });
   }
 }
