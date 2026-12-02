@@ -24,6 +24,7 @@ model Exercise {
   updatedAt        DateTime @updatedAt
   workoutExercises WorkoutExercise[]
   favorites        Favorite[]
+  routineExercises RoutineExercise[]
 
   @@index([primaryMuscle])
   @@index([equipment])
@@ -41,6 +42,7 @@ model User {
   refreshTokens RefreshToken[]
   workoutSessions WorkoutSession[]
   favorites     Favorite[]
+  routines      Routine[]
 }
 
 model WorkoutSession {
@@ -103,4 +105,32 @@ model RefreshToken {
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model Routine {
+  id          String            @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercises   RoutineExercise[]
+
+  @@index([userId])
+}
+
+model RoutineExercise {
+  id                    String   @id @default(cuid())
+  routineId             String
+  exerciseId            String
+  position              Int
+  targetSets            Int?
+  targetReps            Int?
+  targetDurationSeconds Int?
+  routine               Routine  @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  exercise              Exercise @relation(fields: [exerciseId], references: [id])
+
+  @@index([routineId])
+  @@index([exerciseId])
 }

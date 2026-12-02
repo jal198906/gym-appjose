@@ -6,6 +6,7 @@ import { exercisesRouter } from "../../modules/exercises/infrastructure/exercise
 import { favoritesRouter } from "../../modules/favorites/infrastructure/favorites.routes";
 import { authRouter, usersRouter } from "../../modules/users/infrastructure/users.routes";
 import { workoutsRouter } from "../../modules/workouts/infrastructure/workouts.routes";
+import { routinesRouter } from "../../modules/routines/infrastructure/routines.routes";
 import { overviewRouter } from "../../modules/overview/infrastructure/overview.routes";
 import { docsRouter } from "./docs.routes";
 import { errorMiddleware } from "./errorMiddleware";
@@ -43,6 +44,7 @@ export function createApp(): Express {
   app.use("/api/auth", authRouter);
   app.use("/api/users", usersRouter);
   app.use("/api/workouts", workoutsRouter);
+  app.use("/api/routines", routinesRouter);
   app.use("/api/favorites", favoritesRouter);
 
   app.use("/docs", docsRouter);
